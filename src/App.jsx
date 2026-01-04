@@ -64,7 +64,8 @@ function App() {
     setScale((prev) => (prev < 9.8 ? prev + 0.2 : prev));
   }
   function handleZoomOut() {
-    setScale((prev) => (prev > 0.4 ? prev - 0.2 : prev));
+    //instead of 0.4 here I is used 0.39 to avoid zoom out fraction bug.
+    setScale((prev) => (prev > 0.39 ? prev - 0.2 : prev));
     //use only if you want the image go to it's original position when zooming out
     //setPos({ x: 0, y: 0 });
   }
@@ -108,7 +109,7 @@ function App() {
           <button onClick={handleZoomIn} disabled={scale >= 9.8}>
             Zoom In
           </button>
-          <button onClick={handleZoomOut} disabled={scale <= 0.4}>
+          <button onClick={handleZoomOut} disabled={scale <= 0.39}>
             Zoom Out
           </button>
         </div>
